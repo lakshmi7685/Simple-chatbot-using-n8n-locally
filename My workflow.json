@@ -50,7 +50,7 @@
       "name": "Message a model",
       "credentials": {
         "openAiApi": {
-          "id": "0eNnkRxuQamoukiu",
+          "id": "",
           "name": "OpenAI account"
         }
       }
