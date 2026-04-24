@@ -1,0 +1,111 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8d735f8f-0bad-44eb-8753-c4c8c80fc981",
+      "name": "When chat message received",
+      "webhookId": "57d71094-c9a8-4b7d-9f9c-7a7e63ca0eec"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5.2",
+          "mode": "list",
+          "cachedResultName": "GPT-5.2"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are a helpful Assisstant"
+            },
+            {
+              "content": "={{ $json.chatInput }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "8bd2f888-9345-4847-b9dc-51789cd0ddb1",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "0eNnkRxuQamoukiu",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "message": "={{ $json.output[0].content[0].text }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        560,
+        0
+      ],
+      "id": "23eba631-9788-4d84-a4f4-8cf1664bbe8b",
+      "name": "Chat",
+      "webhookId": "1588fd48-ee01-4b1e-8b6d-dfc0edf0dc97"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8d559c9c-97a9-4e32-93de-93e981fc28ee",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "413d879856fbe7bcdcd8b99991c80f487301c0b0e04f9c253979c5d6e12a8e97"
+  },
+  "id": "EvtZjGeX0lT5PE0X",
+  "tags": []
+}
